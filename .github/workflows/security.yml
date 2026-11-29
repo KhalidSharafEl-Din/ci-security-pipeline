@@ -273,7 +273,7 @@ jobs:
         if: >-
           always() && steps.scan.outcome == 'success' && inputs.upload-sarif && steps.scope.outputs.mode == 'full' &&
           steps.result.outcome == 'success' && steps.result.outputs.incomplete == '0'
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           sarif_file: ${{ runner.temp }}/semgrep/semgrep.sarif
           category: semgrep${{ inputs.name != '' && format('-{0}', inputs.name) || '' }}
@@ -485,7 +485,7 @@ jobs:
         # requests get annotations on the diff instead, and fork pull requests
         # (read-only token) never reach this step.
         if: always() && steps.scan.outcome == 'success' && inputs.upload-sarif && steps.scope.outputs.mode == 'full'
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           sarif_file: ${{ runner.temp }}/osv/osv.sarif
           category: osv-scanner${{ inputs.name != '' && format('-{0}', inputs.name) || '' }}
@@ -691,7 +691,7 @@ jobs:
         if: >-
           always() && steps.scan.outcome == 'success' && inputs.upload-sarif && steps.scope.outputs.mode == 'full' &&
           steps.scan.outputs.octopus == '0'
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           sarif_file: ${{ runner.temp }}/gitleaks-upload.sarif
           category: gitleaks${{ inputs.name != '' && format('-{0}', inputs.name) || '' }}
